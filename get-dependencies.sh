@@ -16,7 +16,7 @@ echo "Building Aerofoil..."
 echo "---------------------------------------------------------------"
 REPO="https://github.com/elasota/Aerofoil"
 VERSION="$(git ls-remote "$REPO" HEAD | cut -c 1-9 | head -1)"
-git clone --depth 1 "$REPO" ./Aerofoil
+git clone --recursive --depth 1 "$REPO" ./Aerofoil
 echo "$VERSION" > ~/version
 
 cmake -S ./Aerofoil -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="/usr" -B build
